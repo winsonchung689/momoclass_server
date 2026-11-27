@@ -3941,6 +3941,9 @@ public class LoginController {
 		String create_time = df.format(new Date());// new Date()为获取当前系统时间，也可使用当前时间戳
 
 		String mark_leave = request.getParameter("mark_leave");
+		if(mark_leave == null || mark_leave.isEmpty() || "undefined".equals(mark_leave)){
+			mark_leave = "家长请假";
+		}
 		String class_number = request.getParameter("class_number");
 		String studio = request.getParameter("studio");
 		String student_name = request.getParameter("student_name");
