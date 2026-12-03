@@ -48,9 +48,9 @@ public class AIController {
 	public static String chatImgDirect(String question,String uuid){
 		String res = null;
 		try {
-			String img_url = "https://www.momoclasss.xyz:443/data/disk/uploadAIAsk/" + uuid;
+			String img_url = "https://www.momoclasss.xyz:443/data/imgs/uploadAIAsk/" + uuid;
 			if("课后点评".equals(question.split("_")[0])){
-				img_url = "https://www.momoclasss.xyz:443/data/disk/uploadimages/" + uuid;
+				img_url = "https://www.momoclasss.xyz:443/data/imgs/uploadimages/" + uuid;
 			}
 
 			// ========== ① 下载远程图片 ==========
@@ -154,14 +154,14 @@ public class AIController {
 	@RequestMapping("/imgGenerateAgent")
 	@ResponseBody
 	public String imgGenerateAgent(String question,String uuid,String image_type,String ratio,String studio,String logo_uuid){
-		String baseUrl = "https://www.momoclasss.xyz:443/data/disk/uploadAIAsk/";
+		String baseUrl = "https://www.momoclasss.xyz:443/data/imgs/uploadAIAsk/";
 		if("课评".equals(image_type)){
-			baseUrl = "https://www.momoclasss.xyz:443/data/disk/uploadimages/";
+			baseUrl = "https://www.momoclasss.xyz:443/data/imgs/uploadimages/";
 		}
 
 		String logo_url = "none";
 		if(!"no_id".equals(logo_uuid)){
-			logo_url = "https://www.momoclasss.xyz:443/data/disk/uploadimages/" + logo_uuid;
+			logo_url = "https://www.momoclasss.xyz:443/data/imgs/uploadimages/" + logo_uuid;
 		}
 
 		String res = null;
@@ -325,9 +325,9 @@ public class AIController {
 	@RequestMapping("/imgEdit1")
 	@ResponseBody
 	public String imgEdit1(String question,String uuid,String image_type,String ratio,String studio){
-		String baseUrl = "https://www.momoclasss.xyz:443/data/disk/uploadAIAsk/";
+		String baseUrl = "https://www.momoclasss.xyz:443/data/imgs/uploadAIAsk/";
 		if("课评".equals(image_type)){
-			baseUrl = "https://www.momoclasss.xyz:443/data/disk/uploadimages/";
+			baseUrl = "https://www.momoclasss.xyz:443/data/imgs/uploadimages/";
 		}
 
 		String logo_url = "none";
@@ -340,7 +340,7 @@ public class AIController {
 			} catch (Exception e) {
 //                    throw new RuntimeException(e);
 			}
-			logo_url = "https://www.momoclasss.xyz:443/data/disk/uploadimages/" + logo_uuid;
+			logo_url = "https://www.momoclasss.xyz:443/data/imgs/uploadimages/" + logo_uuid;
 		}
 
 		String res = null;
