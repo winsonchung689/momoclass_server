@@ -5318,7 +5318,7 @@ public class LoginController {
 		try {
 			studio = studio.replace("/","");
 			//获取类路径
-			String path = "/data/imgs/upload" + type + "/" + studio;
+			String path = "/data/disk/upload" + type + "/" + studio;
 
 			File temp = new File(path, file_name);
 			temp.delete();
@@ -5382,7 +5382,7 @@ public class LoginController {
 		String res = null;
 		String p_path = null;
         String bak_path = null;
-		String path = "/data/imgs";
+		String path = "/data/disk";
         String path_bak = "/databak_bucket";
 		UUID uuid = UUID.randomUUID();
 		if("相框模板".equals(class_target)){
@@ -5419,7 +5419,7 @@ public class LoginController {
 	@ResponseBody
 	public String push_video(HttpServletRequest request, HttpServletResponse response){
 //		String path = System.getProperty("user.dir");
-		String path = "/data/imgs";
+		String path = "/data/disk";
 		//获取图片
 		MultipartHttpServletRequest req = (MultipartHttpServletRequest)request;
 		MultipartFile multipartFile = req.getFile("video");
@@ -5640,8 +5640,8 @@ public class LoginController {
 		studio = studio.replace("/","");
 
 		//获取类路径
-		String path = "/data/imgs/upload" + type + "/" + studio;
-		String file_path = "/data/imgs/upload" + type + "/" + studio +"/"+ file_name;
+		String path = "/data/disk/upload" + type + "/" + studio;
+		String file_path = "/data/disk/upload" + type + "/" + studio +"/"+ file_name;
 
 		try {
 			java.io.File myFilePath = new java.io.File(path);
@@ -5667,7 +5667,7 @@ public class LoginController {
 		studio = studio.replace("/","");
 
 		//获取类路径
-		String file_path = "/data/imgs/upload" + type + "/" + studio +"/"+ file_name;
+		String file_path = "/data/disk/upload" + type + "/" + studio +"/"+ file_name;
 
 		File file = new File(file_path);
 		if(file.exists()){
@@ -5758,7 +5758,7 @@ public class LoginController {
 	public ResponseEntity<byte[]> downloadFile(HttpServletRequest request, HttpServletResponse response) throws IOException{
 		String file_name =  request.getParameter("file_name");
 		String studio =  request.getParameter("studio");
-		String path = "/data/imgs/uploadteach/"+ studio + "/" + file_name;
+		String path = "/data/disk/uploadteach/"+ studio + "/" + file_name;
 		File file = new File(path);
 		if(file.exists()){
 			org.springframework.http.HttpHeaders headers = new HttpHeaders();
