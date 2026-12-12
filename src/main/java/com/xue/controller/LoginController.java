@@ -2682,6 +2682,7 @@ public class LoginController {
 		signUp.setDuration("00:00:00");
 		signUp.setClass_number("无班号");
 		signUp.setPackage_id("0");
+		signUp.setClass_id("0");
 		loginService.insertSignUp(signUp);
 
 		// 转出的课包记录
@@ -3892,6 +3893,7 @@ public class LoginController {
 				class_number = "无班号";
 			}
 			signUp.setClass_number(class_number);
+			signUp.setClass_id(class_id);
 
 			int insert_res = loginService.insertSignUp(signUp);
 
@@ -4100,6 +4102,7 @@ public class LoginController {
 				signUp.setStudent_name(student_name);
 				signUp.setSubject(subject);
 				signUp.setPackage_id("0");
+				signUp.setClass_id("0");
 				List<SignUp> signUps_list = dao.getSignUpByBacth(student_name,studio,subject,campus);
 				if(signUps_list.size()==0){
 					signUp.setCount(lesson.getTotal_amount() - lesson.getLeft_amount());
@@ -6077,6 +6080,7 @@ public class LoginController {
 					if(signUps_list.size()==0){
 						signUp.setCount(count);
 						signUp.setPackage_id("0");
+						signUp.setClass_id("0");
 						loginService.insertSignUp(signUp);
 					}else {
 						dao.updateSignUpByBacth(count,studio,student_name,subject,campus);
@@ -7949,6 +7953,7 @@ public class LoginController {
 			signUp.setClass_number("无班号");
 			signUp.setPackage_id(package_id);
 			signUp.setCampus(campus);
+			signUp.setClass_id("0");
 			int insert_res = loginService.insertSignUp(signUp);
 
 			// 扣课时
@@ -8502,6 +8507,7 @@ public class LoginController {
 					if(signUps_list.size()==0){
 						signUp.setCount(count);
 						signUp.setPackage_id("0");
+						signUp.setClass_id("0");
 						loginService.insertSignUp(signUp);
 					}else{
 						dao.updateSignUpByBacth(count,studio,student_name,subject,campus);
