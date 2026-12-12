@@ -6,6 +6,8 @@ public class SignUp {
 
     private String package_id;
 
+    private String class_id;
+
     private String student_name;
 
     private String create_time;
@@ -111,6 +113,14 @@ public class SignUp {
 
     public void setPackage_id(String package_id) {
         this.package_id = package_id;
+    }
+
+    public String getClass_id() {
+        return class_id;
+    }
+
+    public void setClass_id(String class_id) {
+        this.class_id = class_id;
     }
 
     public String getStudio() {

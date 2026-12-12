@@ -3743,6 +3743,10 @@ public class LoginController {
 		if(to_send == null || to_send.isEmpty() || "undefined".equals(to_send)){
 			to_send = "1";
 		}
+		String class_id = request.getParameter("class_id");
+		if(class_id == null || class_id.isEmpty() || "undefined".equals(class_id)){
+			class_id = "0";
+		}
 
 		// 获取用户信息
 		List<User> list_user = dao.getUser(openid);
