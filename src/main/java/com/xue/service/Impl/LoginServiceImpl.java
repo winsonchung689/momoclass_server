@@ -2423,6 +2423,7 @@ public class LoginServiceImpl implements LoginService {
                 remind = line.getRemind();
                 String send_status = line.getSend_status();
                 int send_number = 0;
+                String class_id = line.getClass_id();
 
                 //获取今天日期
                 Date date =new Date();
@@ -2522,7 +2523,8 @@ public class LoginServiceImpl implements LoginService {
                     jsonObject.put("sign_up", "签到");
                     jsonObject.put("mark", "备注");
                     List<SignUp> signUpsDuration = dao.getSignUpByDateDuration(student_name, studio, date_time, duration,campus,subject,class_number);
-                    if (signUpsDuration.size() == 1) {
+                    List<SignUp> signUpsClass = dao.getSignUpByClassId(student_name,studio,campus,date_time,class_id);
+                    if (signUpsDuration.size() == 1 || signUpsClass.size() == 1) {
                         jsonObject.put("sign_up", "已签到");
                         jsonObject.put("sign_color", "rgba(55, 188, 221, 0.849)");
                         mark = signUpsDuration.get(0).getMark();

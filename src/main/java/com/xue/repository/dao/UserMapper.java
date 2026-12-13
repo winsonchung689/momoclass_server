@@ -1197,6 +1197,8 @@ public interface UserMapper {
 
     List<SignUp> getSignUpByDateDuration(String student_name,String studio,String date_time,String duration,String campus,String subject,String class_number);
 
+    List<SignUp> getSignUpByClassId(String student_name,String studio,String campus,String date_time,String class_id);
+
     List<Gift> getGift(String student_name,String studio,String campus);
 
     List<Gift> getGiftByOpenid(String openid,String studio,String campus);
