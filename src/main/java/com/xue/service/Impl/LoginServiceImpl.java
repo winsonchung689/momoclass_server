@@ -2523,13 +2523,15 @@ public class LoginServiceImpl implements LoginService {
                     jsonObject.put("sign_up", "签到");
                     jsonObject.put("mark", "备注");
                     List<SignUp> signUpsDuration = dao.getSignUpByDateDuration(student_name, studio, date_time, duration,campus,subject,class_number);
-                    List<SignUp> signUpsClass = dao.getSignUpByClassId(student_name,studio,campus,date_time,class_id);
-                    if (signUpsDuration.size() == 1 || signUpsClass.size() == 1) {
+                    if(signUpsDuration.size()==0){
+                        signUpsDuration = dao.getSignUpByClassId(student_name,studio,campus,date_time,class_id);
+                    }
+                    if (signUpsDuration.size() == 1){
                         jsonObject.put("sign_up", "已签到");
                         jsonObject.put("sign_color", "rgba(55, 188, 221, 0.849)");
                         mark = signUpsDuration.get(0).getMark();
                         jsonObject.put("mark", mark);
-                    }else if(signUpsDuration.size() > 1 || signUpsClass.size() > 1){
+                    }else if(signUpsDuration.size() > 1){
                         jsonObject.put("sign_up", "重复签到");
                         jsonObject.put("sign_color", "rgba(55, 188, 221, 0.849)");
                         mark = signUpsDuration.get(0).getMark();
