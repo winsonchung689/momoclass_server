@@ -4102,6 +4102,11 @@ public class LoginController {
 				signUp.setStudent_name(student_name);
 				signUp.setSubject(subject);
 				signUp.setPackage_id("0");
+				List<LessonPackage> packages = dao.getLessonPackage(student_name,studio,campus,subject);
+				if(packages.size() > 0){
+					String package_id_get = packages.get(0).getId();
+					signUp.setPackage_id(package_id_get);
+				}
 				signUp.setClass_id("0");
 				List<SignUp> signUps_list = dao.getSignUpByBacth(student_name,studio,subject,campus);
 				if(signUps_list.size()==0){
@@ -6080,6 +6085,11 @@ public class LoginController {
 					if(signUps_list.size()==0){
 						signUp.setCount(count);
 						signUp.setPackage_id("0");
+						List<LessonPackage> packages = dao.getLessonPackage(student_name,studio,campus,subject);
+						if(packages.size() > 0){
+							String package_id_get = packages.get(0).getId();
+							signUp.setPackage_id(package_id_get);
+						}
 						signUp.setClass_id("0");
 						loginService.insertSignUp(signUp);
 					}else {
