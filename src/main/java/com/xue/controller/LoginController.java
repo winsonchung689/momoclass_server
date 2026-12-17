@@ -8424,7 +8424,6 @@ public class LoginController {
 				minus_amount = lessons_get.get(0).getMinus();
 				coins_amount = lessons_get.get(0).getCoins();
 			}
-
 			if(minus_amount_get != 0.0f){
 				minus_amount = minus_amount_get;
 			}
@@ -8517,6 +8516,11 @@ public class LoginController {
 					if(signUps_list.size()==0){
 						signUp.setCount(count);
 						signUp.setPackage_id("0");
+						List<LessonPackage> packages = dao.getLessonPackage(student_name,studio,campus,subject);
+						if(packages.size() > 0){
+							String package_id_get = packages.get(0).getId();
+							signUp.setPackage_id(package_id_get);
+						}
 						signUp.setClass_id("0");
 						loginService.insertSignUp(signUp);
 					}else{
