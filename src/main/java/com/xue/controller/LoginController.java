@@ -33,6 +33,7 @@ import redis.clients.jedis.Jedis;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import java.io.*;
+import java.nio.file.Files;
 import java.text.DecimalFormat;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
@@ -5412,11 +5413,38 @@ public class LoginController {
 
 		//保存图片
 		try {
-			multipartFile.transferTo(new File(p_path));
-            // 备份数据
-			if(!"AI问答".equals(class_target)){
-				multipartFile.transferTo(new File(bak_path));
+			// 文件只读取一次
+			byte[] bytes = multipartFile.getBytes();
+
+			// 保存主文件
+			File mainFile = new File(p_path);
+			File mainDir = mainFile.getParentFile();
+
+			if (!mainDir.exists()) {
+				mainDir.mkdirs();
 			}
+
+			Files.write(mainFile.toPath(), bytes);
+
+			// 保存备份文件
+			if (bak_path != null) {
+
+				File backupFile = new File(bak_path);
+				File backupDir = backupFile.getParentFile();
+
+				if (!backupDir.exists()) {
+					backupDir.mkdirs();
+				}
+
+				Files.write(backupFile.toPath(), bytes);
+			}
+
+
+//			multipartFile.transferTo(new File(p_path));
+//            // 备份数据
+//			if(!"AI问答".equals(class_target)){
+//				multipartFile.transferTo(new File(bak_path));
+//			}
 		} catch (IOException e) {
 			e.printStackTrace();
 		}
